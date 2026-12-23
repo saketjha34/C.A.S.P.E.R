@@ -1,8 +1,26 @@
-# Casper — Fine-Tuned SaaS Support LLM & vLLM Serving Platform
+# Casper: Fine-Tuned SaaS Support LLM & vLLM Serving Platform
 
-End-to-end **Unsloth 4-bit QLoRA** fine-tuning + **vLLM PagedAttention** serving + **100% deterministic Guided JSON escalation routing** for `Qwen/Qwen3-0.6B` (`casper-0.6b`).
+**Casper** is an end-to-end, production-oriented **Small Language Model (SLM) fine-tuning, serving, and deterministic routing platform** built around `Qwen/Qwen3-0.6B` (`casper-0.6b`). It demonstrates how a SaaS engineering team can replace expensive, high-latency proprietary API calls for routine Tier-1 customer support with a **private, self-hosted 0.6B model** that runs on a single **6 GB GPU** (such as an RTX 4050 locally or an NVIDIA L4 in the cloud).
 
-For the full business context and technical objectives, see [PROBLEM-STATEMENT.md](PROBLEM-STATEMENT.md).
+The repository covers the complete LLM engineering lifecycle:
+1. **Domain-Specific Fine-Tuning (`finetuning/`):** Uses **Unsloth 4-bit QLoRA** (`<= 4.2 GB` training VRAM) on `2,707` training / `293` validation examples (combining Hugging Face Bitext support data with CloudPulse SaaS policy, refusal, clarification, and escalation scenarios) so the model strictly obeys numeric business rules rather than guessing.
+2. **High-Throughput Inference Serving (`serving/`):** Packages **vLLM 0.8.5** in a slim CUDA 12.4 Docker container configured with **PagedAttention** (`16`-token KV blocks), **Automatic Prefix Caching** (reusing shared company policy prompts across concurrent tickets), and **Chunked Prefill**.
+3. **100% Deterministic Escalation Routing (`SupportDecision`):** Uses vLLM **Guided JSON Schema decoding** (`response_format={"type": "json_schema", "strict": True}`) to mathematically constrain output tokens into `{"decision": "escalate" | "not_escalate", "reply": "..."}`, eliminating fragile regex/keyword escalation heuristics.
+4. **Evaluation & Stress Benchmarking:** Includes automated validation scoring (`eval_val_set.py`), a 25-case SaaS routing test suite (`test_support_cases.py`), and a PagedAttention concurrency/TTFT benchmark (`benchmark_kv_cache.py`).
+
+---
+
+## Problem Statement
+
+**CloudPulse**, a growing B2B/Consumer SaaS platform serving **20,000+ active workspaces**, handles **15,000+ monthly support tickets**, of which **55–65%** are repetitive, policy-bound **Subscription, Billing, Seat/Usage Limit, and Account Access** inquiries (e.g., upgrade proration, 5-seat Starter downgrade caps, 14-day annual refund windows, 7-day failed-payment grace periods, non-retroactive GST/VAT invoices, and SAML SSO vs. 2FA lockouts).
+
+- **Rule-based bots** fail on natural phrasing and multi-constraint questions.
+- **Large proprietary LLM APIs** (GPT / Claude) are costly at scale, send sensitive billing context off-premises, and can hallucinate unauthorized refunds or policy exceptions.
+- **Unfine-tuned small open models** (`Qwen3-0.6B` base) suffer from generic helpfulness bias—agreeing to out-of-policy requests instead of enforcing cutoffs or escalating safely.
+
+**Casper's Goal:** Serve a **Layer 1 fine-tuned local model** that resolves routine policy-driven queries in under a second with strict policy compliance, while **deterministically escalating** high-risk or complex cases (sole-admin 2FA lockouts, suspected fraud, legal/DPA redlines, deleted workspace recovery) to a **Layer 2 frontier agent or human specialist**.
+
+> Read the full specification in **[PROBLEM-STATEMENT.md](PROBLEM-STATEMENT.md)**.
 
 ---
 
