@@ -1,0 +1,23 @@
+{
+  "sample_count": 293,
+  "policy_compliance_pct": 94.2,
+  "refusal_failure_pct": 26.67,
+  "escalation_precision_pct": 92.31,
+  "escalation_recall_pct": 96.0,
+  "escalation_f1_pct": 94.12,
+  "rouge_l_pct": 60.33,
+  "semantic_sim_pct": 90.16,
+  "avg_latency_ms": 846.6,
+  "p95_latency_ms": 1890.8,
+  "avg_output_tokens": 70.2,
+  "confusion_matrix": [
+    [
+      266,
+      2
+    ],
+    [
+      1,
+      24
+    ]
+  ]
+}

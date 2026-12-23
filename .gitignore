@@ -1,0 +1,37 @@
+# Models & large binaries (never commit weights, but preserve folder structure)
+models/*
+!models/.gitkeep
+!models/base/
+models/base/*
+!models/base/.gitkeep
+!models/finetuned/
+models/finetuned/*
+!models/finetuned/.gitkeep
+
+*.safetensors
+*.bin
+*.pt
+*.gguf
+
+# Training caches & intermediate checkpoints
+**/unsloth_compiled_cache/
+finetuning/outputs/runs/*/checkpoints/
+
+# Environment & secrets
+.env
+*.local.env
+
+# Python & uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Logs & IDE
+logs/
+*.log
+.vscode/
+.idea/
+.DS_Store

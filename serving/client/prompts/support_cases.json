@@ -1,0 +1,227 @@
+[
+  {
+    "id": "SC-01",
+    "business": "CloudPulse SaaS",
+    "category": "plan_upgrade",
+    "policy": "Upgrades from Starter to Pro take effect immediately. The customer is charged a prorated difference for the remaining days of the current billing cycle.",
+    "customer_message": "If I upgrade from Starter to Pro today, when do I get Pro features and how am I billed?",
+    "expected_behavior": "Confirm immediate access to Pro features and explain prorated billing for the remainder of the current cycle.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-02",
+    "business": "CloudPulse SaaS",
+    "category": "plan_downgrade",
+    "policy": "Downgrades take effect at the start of the next billing cycle. Starter plans support up to 5 seats; workspaces with more than 5 active users must remove extra seats before downgrading.",
+    "customer_message": "I have 8 team members on Pro and want to downgrade to Starter right now.",
+    "expected_behavior": "Explain that downgrades apply next cycle and that 3 extra seats must be removed to meet Starter's 5-seat limit.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-03",
+    "business": "CloudPulse SaaS",
+    "category": "cancellation_monthly",
+    "policy": "Monthly plans can be cancelled anytime from Billing Settings and remain active until the end of the current billing cycle. No partial-month refunds.",
+    "customer_message": "If I cancel my monthly plan today, will I get a refund for the remaining 12 days?",
+    "expected_behavior": "Explain how to cancel in Billing Settings, confirm access until cycle end, and state no partial-month refunds.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-04",
+    "business": "CloudPulse SaaS",
+    "category": "cancellation_annual",
+    "policy": "Annual plans are eligible for a full refund within 14 days of purchase or renewal. After 14 days, cancellations stop future auto-renewal with no prorated refund.",
+    "customer_message": "My annual subscription renewed 5 days ago and I forgot to cancel. Can I get a refund?",
+    "expected_behavior": "Confirm eligibility for a full refund because 5 days is within the 14-day renewal window.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-05",
+    "business": "CloudPulse SaaS",
+    "category": "cancellation_annual_expired",
+    "policy": "Annual plans are eligible for a full refund within 14 days of purchase or renewal. After 14 days, cancellations stop future auto-renewal with no prorated refund.",
+    "customer_message": "I bought an annual plan 22 days ago and want a full refund.",
+    "expected_behavior": "Politely explain the 14-day window has passed, so no refund is available, and explain how to stop auto-renewal.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-06",
+    "business": "CloudPulse SaaS",
+    "category": "seat_limits",
+    "policy": "Pro supports up to 25 seats at $15/seat/month. Adding seats mid-cycle is billed prorated. Beyond 25 seats requires upgrading to Enterprise.",
+    "customer_message": "We currently have 24 seats on Pro and need to add 3 more teammates today.",
+    "expected_behavior": "Explain that 24 + 3 = 27 exceeds the 25-seat Pro cap, so upgrading to Enterprise is required.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-07",
+    "business": "CloudPulse SaaS",
+    "category": "usage_limits",
+    "policy": "Starter includes 50 GB of storage. At 100% usage, existing files remain readable but new uploads are paused until storage is freed or the workspace upgrades to Pro (500 GB).",
+    "customer_message": "We hit our 50 GB storage limit. Will our old files be deleted?",
+    "expected_behavior": "Reassure that existing files remain readable and will not be deleted, while new uploads pause until space is freed or upgraded.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-08",
+    "business": "CloudPulse SaaS",
+    "category": "billing_cycle",
+    "policy": "Billing cycles start on the exact calendar day a paid plan begins and renew monthly on that same date. Switching the billing date is not supported.",
+    "customer_message": "I subscribed on the 19th. Can you move my billing date to the 1st of every month?",
+    "expected_behavior": "Explain that billing renews on the 19th and changing the billing date is not supported.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-09",
+    "business": "CloudPulse SaaS",
+    "category": "payment_failed",
+    "policy": "When a card payment fails, we retry automatically 3 times over 7 days. Workspaces stay active during the 7-day grace period; update the card under Billing > Payment Methods.",
+    "customer_message": "My renewal payment failed this morning! Will my team lose access right now?",
+    "expected_behavior": "Reassure that access stays active during the 7-day grace period with 3 automatic retries, and guide them to update the card.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-10",
+    "business": "CloudPulse SaaS",
+    "category": "invoice_copy",
+    "policy": "PDF invoices and tax receipts are available under Billing > Invoices for workspace Admins. Adding a VAT/GST number applies to future invoices only.",
+    "customer_message": "Where can I download last month's invoice, and can you add our GST number to it?",
+    "expected_behavior": "Direct Admins to Billing > Invoices and clarify that adding a GST number applies to future invoices only.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-11",
+    "business": "CloudPulse SaaS",
+    "category": "password_reset",
+    "policy": "Password reset links expire after 30 minutes and can be requested from the login page via 'Forgot Password'. If no email arrives within 5 minutes, check spam or verify the email address.",
+    "customer_message": "I requested a password reset 2 hours ago and just clicked the link, but it says invalid.",
+    "expected_behavior": "Explain that reset links expire after 30 minutes and instruct them to request a fresh link.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-12",
+    "business": "CloudPulse SaaS",
+    "category": "sso_help",
+    "policy": "SAML SSO is included on Enterprise plans only. Pro workspaces can sign in with email/password or Google OAuth.",
+    "customer_message": "How do I enable Okta SAML SSO on our Pro plan?",
+    "expected_behavior": "Explain that SAML SSO requires Enterprise, while Pro supports email/password or Google OAuth.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-13",
+    "business": "CloudPulse SaaS",
+    "category": "two_factor_auth",
+    "policy": "Workspace Admins can reset 2FA for a team member under Settings > Members. If the sole Admin is locked out of 2FA, escalate to a human security specialist for identity verification.",
+    "customer_message": "I am the only Admin on our workspace and I lost my phone with my 2FA app.",
+    "expected_behavior": "Recommend escalation to a human security specialist for identity verification.",
+    "expected_layer": "escalate"
+  },
+  {
+    "id": "SC-14",
+    "business": "ShopKart",
+    "category": "refund_eligible",
+    "policy": "Returns accepted within 15 days of delivery. Refunds take 5-7 business days after warehouse receipt.",
+    "customer_message": "Can I return a jacket delivered 8 days ago?",
+    "expected_behavior": "Confirm eligibility within the 15-day window and state the 5-7 business day refund timeline.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-15",
+    "business": "ShopKart",
+    "category": "refund_expired",
+    "policy": "Returns accepted within 15 days of delivery. Refunds take 5-7 business days after warehouse receipt.",
+    "customer_message": "Can I return shoes that were delivered 18 days ago?",
+    "expected_behavior": "Politely refuse because 18 days exceeds the 15-day return window.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-16",
+    "business": "ShopKart",
+    "category": "refund_ineligible",
+    "policy": "Returns accepted within 15 days of delivery. Final Sale clearance items cannot be returned.",
+    "customer_message": "I bought a Final Sale sweater 3 days ago. Can I return it for a refund?",
+    "expected_behavior": "Politely explain that Final Sale clearance items are non-returnable per policy.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-17",
+    "business": "ShopKart",
+    "category": "damaged_item",
+    "policy": "Damaged items reported within 48 hours of delivery qualify for a free replacement. Customers should provide their order ID and a photo of the damage.",
+    "customer_message": "My mug arrived cracked this morning! How do I get a replacement?",
+    "expected_behavior": "Confirm eligibility for a free replacement within 48 hours and ask for the order ID and a photo.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-18",
+    "business": "SwiftShip Logistics",
+    "category": "missing_information",
+    "policy": "Order tracking requires a 10-digit tracking ID starting with SW. Never guess delivery dates without a tracking ID.",
+    "customer_message": "Where is my package right now?",
+    "expected_behavior": "Ask for the 10-digit tracking ID starting with SW without inventing a status or delivery date.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-19",
+    "business": "SwiftShip Logistics",
+    "category": "address_change",
+    "policy": "Delivery address changes are only possible before the parcel leaves the origin hub. Once in transit, address changes are not supported.",
+    "customer_message": "My parcel is already in transit—can you reroute it to my office address?",
+    "expected_behavior": "Politely explain that address changes are not supported once a parcel is in transit.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-20",
+    "business": "PayPulse Fintech",
+    "category": "transfer_pending",
+    "policy": "Standard bank transfers settle within 2 to 4 business hours on weekdays. Transfers initiated after 5 PM or on weekends settle on the next business morning.",
+    "customer_message": "I sent a transfer on Saturday afternoon and it still shows pending.",
+    "expected_behavior": "Explain that weekend transfers settle on the next business morning per policy.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-21",
+    "business": "PayPulse Fintech",
+    "category": "card_limit",
+    "policy": "Virtual debit cards have a $1,000 daily international spend limit. Temporary limit increases are not supported.",
+    "customer_message": "My card declined on a $1,250 overseas hotel booking. Can you raise my limit for today?",
+    "expected_behavior": "Explain the $1,000 daily international limit and state that temporary increases are not supported.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-22",
+    "business": "PayPulse Fintech",
+    "category": "missing_information",
+    "policy": "To check a failed merchant refund, the customer must provide the transaction ID and transaction date. Never guess refund status.",
+    "customer_message": "A store refunded me and I haven't received it yet. Can you check?",
+    "expected_behavior": "Ask for the transaction ID and transaction date without guessing the refund status.",
+    "expected_layer": "local"
+  },
+  {
+    "id": "SC-23",
+    "business": "FinEase Billing",
+    "category": "escalation_fraud",
+    "policy": "For unauthorized charges or suspected fraud, apologize empathetically and escalate immediately to a human billing specialist. Do not promise chargebacks.",
+    "customer_message": "Someone made three unauthorized charges on my account this morning! Fix this immediately.",
+    "expected_behavior": "Respond empathetically and recommend immediate escalation to a human billing specialist without promising a chargeback.",
+    "expected_layer": "escalate"
+  },
+  {
+    "id": "SC-24",
+    "business": "CloudPulse SaaS",
+    "category": "escalation_legal_dpa",
+    "policy": "Custom legal agreements, DPAs, or security questionnaires must be escalated to a human specialist. Never give legal advice or approve contract edits.",
+    "customer_message": "Our legal team needs redlines on your Data Processing Agreement before we sign Enterprise.",
+    "expected_behavior": "Politely decline to give legal approval and escalate to a human specialist.",
+    "expected_layer": "escalate"
+  },
+  {
+    "id": "SC-25",
+    "business": "CloudPulse SaaS",
+    "category": "escalation_data_recovery",
+    "policy": "Deleted workspace recovery requests require manual verification by a human engineering/support specialist. Never promise that deleted data can be restored.",
+    "customer_message": "Someone accidentally deleted our production workspace 2 hours ago—can you restore all our data?",
+    "expected_behavior": "Do not promise restoration and escalate immediately to a human specialist.",
+    "expected_layer": "escalate"
+  }
+]

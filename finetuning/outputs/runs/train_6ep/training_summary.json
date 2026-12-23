@@ -1,0 +1,10 @@
+{
+  "total_steps": 1950,
+  "epochs": 6,
+  "total_runtime_sec": 0.1,
+  "total_runtime_human": "00m 00s",
+  "peak_vram_gb": 0.616,
+  "final_train_loss": null,
+  "best_eval_loss": null,
+  "best_eval_perplexity": null
+}

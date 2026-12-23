@@ -1,0 +1,20 @@
+[project]
+name = "casper-serving"
+version = "0.1.0"
+description = "Casper vLLM PagedAttention serving, Guided JSON routing client, and benchmark suite"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "openai>=1.55.0,<2.0.0",
+    "requests>=2.32.0,<3.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "python-dotenv>=1.0.1,<2.0.0",
+    "rich>=13.9.0,<14.0.0",
+    "huggingface_hub>=0.26.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+langchain = [
+    "langchain-openai>=0.3.0,<1.0.0",
+]

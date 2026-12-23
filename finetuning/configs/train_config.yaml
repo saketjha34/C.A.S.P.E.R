@@ -1,0 +1,51 @@
+# =============================================================================
+# Casper - Unsloth 4-bit QLoRA Training Configuration (RTX 4050 6 GB VRAM)
+# =============================================================================
+
+model:
+  base_model_name: "/models/base/Qwen3-0.6B"
+  fallback_hf_repo: "Qwen/Qwen3-0.6B"
+  max_seq_length: 512
+  load_in_4bit: true
+
+lora:
+  r: 16
+  lora_alpha: 16
+  lora_dropout: 0.0
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+dataset:
+  hf_dataset_id: "bitext/Bitext-customer-support-llm-chatbot-training-dataset"
+  hf_sample_count: 1500
+  saas_sample_count: 1500
+  val_ratio: 0.10
+  seed: 42
+  train_file: "data/processed/train.jsonl"
+  val_file: "data/processed/val.jsonl"
+
+training:
+  num_train_epochs: 2
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  optim: "adamw_8bit"
+  logging_steps: 10
+  eval_steps: 50
+  save_steps: 50
+  save_total_limit: 3
+  train_on_responses_only: true
+
+outputs:
+  runs_dir: "outputs/runs"
+  merged_export_dir: "../models/finetuned/casper-qwen3-0.6b-v1"
