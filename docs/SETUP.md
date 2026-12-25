@@ -1,7 +1,7 @@
 # First-Time Repository Setup (`CASPER`)
 
 This guide walks through setting up **CASPER** from scratch after cloning the GitHub repository.  
-Model weights (`models/`) are intentionally excluded from Git via `.gitignore` (only `models/base/.gitkeep` and `models/finetuned/.gitkeep` are tracked to preserve the directory structure).
+Model weights (`models/`) are intentionally excluded from Git via `.gitignore` (only `models/.gitkeep`, `models/base/.gitkeep`, and `models/finetuned/.gitkeep` are tracked to preserve the directory structure).
 
 ---
 
@@ -39,7 +39,7 @@ uv sync
 ```
 *(Optional: if you also want `langchain-openai` installed in `serving/.venv`, run `uv sync --extra langchain`.)*
 
-### Configure `serving/.env` & Download Base Model
+### Configure `serving/.env` & Download Base Model (`Qwen/Qwen3-0.6B`)
 ```powershell
 Copy-Item .env.example .env
 ```
@@ -98,7 +98,7 @@ Wait for `Application startup complete`, press `Ctrl+C`, then run:
 ```powershell
 $env:SERVED_MODEL_NAME="casper-0.6b-6ep"
 
-# 1. Verify 25/25 Guided JSON routing accuracy
+# 1. Verify 25/25 structured routing accuracy
 uv run python client\test_support_cases.py
 
 # 2. Run PagedAttention concurrency sweep benchmark

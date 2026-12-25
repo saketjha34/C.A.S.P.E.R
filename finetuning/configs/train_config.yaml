@@ -1,5 +1,5 @@
 # =============================================================================
-# Casper - Unsloth 4-bit QLoRA Training Configuration (RTX 4050 6 GB VRAM)
+# Casper - Unsloth 4-bit QLoRA Training Configuration
 # =============================================================================
 
 model:

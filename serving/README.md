@@ -8,7 +8,7 @@ Self-contained **CUDA 12.4 + Python 3.11 + vLLM 0.8.5** inference, deterministic
 
 1. **Zero-Hallucination Policy Enforcement:** Serves the fine-tuned `casper-0.6b` checkpoint (`~1.2 GB` BF16) to answer SaaS billing, plan upgrade/downgrade, refund, invoice, and access questions strictly within company policy.
 2. **100% Guaranteed Escalation Routing (`SupportDecision`):** Uses vLLM **Guided JSON Schema decoding** (`response_format={"type": "json_schema", "strict": True}`) to constrain output tokens so every response emits an exact `decision` (`"escalate"` or `"not_escalate"`) plus `reply`—eliminating fragile regex/keyword checks (**25/25 = 100.0% routing accuracy** on `client/prompts/support_cases.json`).
-3. **High-Concurrency Throughput on 6 GB VRAM:** Uses **PagedAttention** (`KV_BLOCK_SIZE=16`), **Automatic Prefix Caching** (reusing shared system/policy KV blocks across requests), and **Chunked Prefill**—reaching **924.2 tok/s at concurrency 16** with **25.3 ms avg TTFT** on an RTX 4050.
+3. **High-Concurrency Throughput on a Single GPU:** Uses **PagedAttention** (`KV_BLOCK_SIZE=16`), **Automatic Prefix Caching** (reusing shared system/policy KV blocks across requests), and **Chunked Prefill**—reaching **924.2 tok/s at concurrency 16** with **25.3 ms avg TTFT**.
 
 ---
 
@@ -169,7 +169,7 @@ python benchmark\benchmark_kv_cache.py --profile medium --compare-prefix
 # Concurrency scaling sweep (1, 4, 8, 16 workers)
 python benchmark\benchmark_kv_cache.py --sweep
 ```
-Results are saved to `benchmark\results\latest_benchmark.json` and `latest_benchmark.md` (observed sweep on RTX 4050: `109.5 tok/s` @ c=1 → `344.6 tok/s` @ c=4 → `527.7 tok/s` @ c=8 → **`924.2 tok/s` @ c=16**).
+Results are saved to `benchmark\results\latest_benchmark.json` and `latest_benchmark.md` (observed sweep: `109.5 tok/s` @ c=1 → `344.6 tok/s` @ c=4 → `527.7 tok/s` @ c=8 → **`924.2 tok/s` @ c=16**).
 
 ---
 
@@ -274,7 +274,7 @@ result: SupportDecision = llm.invoke([
 ```
 
 ### D. Production Deployment & Multi-Service Integration
-- **Cloud GPU Deployment:** Push the `casper` Docker image to your container registry and run on a GPU instance (e.g., Cloud Run L4, AWS ECS g5/g4dn, or GKE). For 16–24 GB GPUs, increase `MAX_NUM_SEQS=64` and `GPU_MEMORY_UTILIZATION=0.85`.
+- **Cloud GPU Deployment:** Push the `casper` Docker image to your container registry and run on a cloud GPU instance. Increase `MAX_NUM_SEQS=64` and `GPU_MEMORY_UTILIZATION=0.85` on larger cloud GPUs.
 - **API Key & Access Control:** Do not expose vLLM port `8000` publicly. Place an API Gateway (e.g., FastAPI proxy) in front of vLLM that validates per-tenant `Authorization: Bearer csp_live_...` keys (hashed with SHA-256 in Postgres/Redis, supporting creation, rotation, and `DELETE /v1/keys/{id}` revocation), injects the tenant's authoritative policy prompt, and calls vLLM internally with `--api-key $VLLM_INTERNAL_KEY`.
 - **SaaS Service Touchpoints:**
   - *Chat BFF:* Returns `reply` immediately when `decision == "not_escalate"`, or opens a human/Layer-2 ticket when `decision == "escalate"`.

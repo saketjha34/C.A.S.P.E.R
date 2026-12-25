@@ -1,6 +1,6 @@
 # Casper Fine-Tuning Guide (`uv` + Unsloth 4-bit QLoRA)
 
-Self-contained fine-tuning pipeline for `Qwen/Qwen3-0.6B` using **`uv`**, **Unsloth 4-bit QLoRA (`<= 4.2 GB VRAM`)**, **Hugging Face Bitext + CloudPulse SaaS policy dataset (`2,707` train / `293` val)**, datetime-scoped run folders (`outputs/runs/<run_id>/`), and unified validation evaluation.
+Self-contained fine-tuning pipeline for `Qwen/Qwen3-0.6B` using **`uv`**, **Unsloth 4-bit QLoRA**, **Hugging Face Bitext + CloudPulse SaaS policy dataset (`2,707` train / `293` val)**, datetime-scoped run folders (`outputs/runs/<run_id>/`), and unified validation evaluation.
 
 ---
 

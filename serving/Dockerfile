@@ -1,6 +1,6 @@
 # =============================================================================
 # Casper - Slim, Cloud & Local Compatible vLLM Image
-# Base: CUDA 12.4.1 runtime (works on local RTX 4050 & Cloud Run NVIDIA L4)
+# Base: CUDA 12.4.1 runtime (works on local & cloud GPUs)
 # Python: 3.11 | vLLM: 0.8.5 (Qwen3 + PagedAttention + Prefix Caching)
 # =============================================================================
 FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04
